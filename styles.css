@@ -51,10 +51,17 @@
 .networkFlow{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:12px;min-height:170px}.flowNode{padding:20px 8px;border:1px solid #28526b;border-radius:8px;text-align:center;background:#0a1d2b}.flowNode small{display:block;color:#8eb6cb;font-size:10px;letter-spacing:.1em;margin-bottom:10px}.flowNode b{font-size:17px;font-weight:600}.flowConnect{text-align:center;color:#6bd1f1;font-size:30px}
 .tile .flowPreview{grid-template-columns:1fr 18px 1fr;gap:3px;min-height:0;height:100%}.tile .flowPreview .flowNode{padding:8px 2px;border-radius:4px}.tile .flowPreview .flowNode small{font-size:6px;margin-bottom:4px}.tile .flowPreview .flowNode b{font-size:8px}.tile .flowPreview .flowConnect{font-size:14px}
 
-/* Active application pairing: cyan means selected; amber remains CPC-only. */
-.tile.active{border-color:#67c9ef;box-shadow:inset 0 0 0 1px rgba(103,201,239,.32)}
-.tile.active::before{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#67c9ef;box-shadow:0 0 0 3px rgba(103,201,239,.12),0 0 9px rgba(103,201,239,.55);pointer-events:none}
-.tile.active::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:#67c9ef;pointer-events:none}
-.stage .app .appHead{position:relative}
-.stage .app .appHead::before{content:"";position:absolute;top:0;left:13px;width:54px;height:2px;background:#67c9ef;border-radius:2px}
-.stage .app.fullWidth .appHead::before{width:76px}
+/* Active app selection: a quiet cyan perimeter spotlight. */
+.tile.active{
+  border:1px solid #7bd6f5;
+  box-shadow:0 0 0 1px rgba(103,201,239,.22),
+             0 0 13px 2px rgba(66,183,229,.30),
+             0 0 27px rgba(66,183,229,.12),
+             inset 0 0 11px rgba(103,201,239,.08);
+}
+.tile.active:hover{
+  border-color:#94e0f9;
+  box-shadow:0 0 0 1px rgba(103,201,239,.35),
+             0 0 18px 3px rgba(66,183,229,.37),
+             0 12px 28px rgba(0,0,0,.45);
+}
