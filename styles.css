@@ -37,3 +37,16 @@
 @media(max-width:1300px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:820px){.stage{grid-template-columns:1fr}.stage .app+.app{border-left:0;border-top:1px solid #25465b}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .app.fullWidth{min-height:450px}}
 @media(max-width:450px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* KPI supporting CPC figures */
+.kpi .cpcAccent{color:#F0BE62;font-weight:600;letter-spacing:.01em}
+/* Cost by Node: one reusable visual structure at expanded and preview scale. */
+.nodeView{display:flex;flex-direction:column;gap:15px;width:100%}
+.nodeSummary{display:flex;justify-content:space-between;gap:12px;color:#8eafc1;font-size:10px;font-weight:600;letter-spacing:.12em;padding-bottom:12px;border-bottom:1px solid #203a4e}
+.nodeRows{display:grid;gap:15px}.nodeRow{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(60px,2fr) 38px;gap:12px;align-items:center;min-width:0;font-size:12px}
+.nodeRow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d6e6f0}.nodeRow strong{font-size:12px;font-weight:500;text-align:right;color:#9fbccc}
+.nodeTrack{height:9px;border-radius:6px;background:#142d42;overflow:hidden}.nodeTrack i{display:block;height:100%;background:#65c9ec;border-radius:6px}
+.nodeFootnote{font-size:11px;color:#7899ae;margin:13px 0 0}
+.tile .nodePreview{gap:4px;height:100%;justify-content:center}.tile .nodePreview .nodeRows{gap:7px}.tile .nodePreview .nodeRow{grid-template-columns:minmax(32px,1fr) minmax(18px,1.3fr) 8px;gap:5px;font-size:7px}.tile .nodePreview .nodeRow strong{font-size:8px}.tile .nodePreview .nodeTrack{height:5px}
+.networkFlow{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:12px;min-height:170px}.flowNode{padding:20px 8px;border:1px solid #28526b;border-radius:8px;text-align:center;background:#0a1d2b}.flowNode small{display:block;color:#8eb6cb;font-size:10px;letter-spacing:.1em;margin-bottom:10px}.flowNode b{font-size:17px;font-weight:600}.flowConnect{text-align:center;color:#6bd1f1;font-size:30px}
+.tile .flowPreview{grid-template-columns:1fr 18px 1fr;gap:3px;min-height:0;height:100%}.tile .flowPreview .flowNode{padding:8px 2px;border-radius:4px}.tile .flowPreview .flowNode small{font-size:6px;margin-bottom:4px}.tile .flowPreview .flowNode b{font-size:8px}.tile .flowPreview .flowConnect{font-size:14px}
