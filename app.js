@@ -1,5 +1,5 @@
 
-(()=>{'use strict';const $=id=>document.getElementById(id),names=['Network','Landed','Warehouse','Middle Mile','Customers','Items'],icons=['⌘','↟','▣','⇢','♧','◇'];const library={Network:['Cost by Node','Network Flow','High-Cost Destinations','Network Costs by Month','Cost Components','Item Velocity'],Landed:['Landed Costs by Month','Receiving Nodes','Landed Flow','Landed Items','Ocean Costs','Drayage Costs','Proposals'],Warehouse:['Warehouse Costs by Month','Cost by Facility','Storage Costs','Fulfillment Costs','Warehouse Activities'], 'Middle Mile':['Freight Costs by Month','Carriers & Modes','Freight by Customer','High-Cost Lanes','Walmart Shipments','Proposals'],Customers:['Customer Sales by Month','High-Cost Customers','Customer Cost-to-Serve','Customer Destinations'],Items:['Item Costs by Month','Leading Items','Item Cost-to-Serve','High-Cost Items']};const defaults={Network:['Cost by Node','Network Flow'],Landed:['Landed Costs by Month','Receiving Nodes'],Warehouse:['Warehouse Costs by Month','Cost by Facility'],'Middle Mile':['Freight Costs by Month','Carriers & Modes'],Customers:['Customer Sales by Month','High-Cost Customers'],Items:['Item Costs by Month','Leading Items']};let component='Network',slots=[...defaults.Network],target=0,api=null,openedAt=[1,2],sequence=2,fullApp=null,savedHalf=null;
+(()=>{'use strict';if(!document.querySelector('link[data-cw-app-shells]')){const l=document.createElement('link');l.rel='stylesheet';l.href='app-shells.css';l.dataset.cwAppShells='true';document.head.append(l)}const $=id=>document.getElementById(id),names=['Network','Landed','Warehouse','Middle Mile','Customers','Items'],icons=['⌘','↟','▣','⇢','♧','◇'];const library={Network:['Cost by Node','Network Flow','High-Cost Destinations','Network Costs by Month','Cost Components','Item Velocity','Customer-to-Node Relationships','Cost by Brand'],Landed:['Landed Costs by Month','Receiving Nodes','Landed Flow','Landed Items','Ocean Costs','Drayage Costs','Proposals','Ocean Rates','Drayage Rates','Rate Benchmarks'],Warehouse:['Warehouse Costs by Month','Cost by Facility','Storage Costs','Fulfillment Costs','Warehouse Activities'], 'Middle Mile':['Freight Costs by Month','Carriers & Modes','Freight by Customer','High-Cost Lanes','Walmart Shipments','Proposals'],Customers:['Customer Sales by Month','High-Cost Customers','Customer Cost-to-Serve','Customer Destinations'],Items:['Item Costs by Month','Leading Items','Item Cost-to-Serve','High-Cost Items']};const defaults={Network:['Cost by Node','Network Flow'],Landed:['Landed Costs by Month','Receiving Nodes'],Warehouse:['Warehouse Costs by Month','Cost by Facility'],'Middle Mile':['Freight Costs by Month','Carriers & Modes'],Customers:['Customer Sales by Month','High-Cost Customers'],Items:['Item Costs by Month','Leading Items']};let component='Network',slots=[...defaults.Network],target=0,api=null,openedAt=[1,2],sequence=2,fullApp=null,savedHalf=null;
 const num=v=>v===null||v===undefined||v===''?null:(Number.isFinite(Number(v))?Number(v):null),fmt=(v,d=0)=>v==null?'—':new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v),money=(v,d=0)=>v==null?'—':'$'+fmt(v,d),percent=v=>v==null?'—':fmt(Math.abs(v)<=1?v*100:v,2)+'%';function record(){const o=api?.data??api?.rows??api?.result??api?.kpi??null;return Array.isArray(o)?o[0]||null:o}function value(...keys){const o=record();if(!o||typeof o!=='object')return null;for(const k of keys){const found=Object.keys(o).find(x=>x.toLowerCase()===k.toLowerCase());if(found!==undefined){const v=num(o[found]);if(v!==null)return v}}return null}function metric(label,v,detail=''){return {label,v,detail}}
 function metrics(){const m=(...keys)=>money(value(...keys)),c=(...keys)=>money(value(...keys),2);if(component==='Network')return [metric('Ocean',m('Ocean_Spend','Ocean_Total','Ocean_Recorded_Spend'),c('Ocean_CPC')),metric('Customs',m('Customs_Spend','Customs_Total','Customs_Recorded_Spend'),c('Customs_CPC')),metric('Drayage',m('Drayage_Spend','Drayage_Total','Drayage_Recorded_Spend'),c('Drayage_CPC')),metric('Warehouse',m('Warehouse_Spend','Warehouse_Total','Warehouse_Recorded_Spend'),c('Warehouse_CPC')),metric('Middle Mile',m('Outbound_Spend','Outbound_Total','Outbound_Recorded_Spend'),c('Outbound_CPC')),metric('Total Logistics Spend',m('Total_Spend','Total_Logistics_Spend','Total_Recorded_Logistics_Spend')),metric('Cost per Case',c('Cost_Per_Case','Total_CPC')),metric('Total Sales',m('Total_Sales','Sales')),metric('Logistics % of Sales',percent(value('Logistics_Pct_Sales','Logistics_Percent_of_Sales','Logistics_Pct_of_Sales','Logistics_Percent','Logistics_Percent_Of_Sales','Logistics_Percentage_of_Sales','Logistics_Sales_Pct')))];if(component==='Landed')return [metric('Ocean',m('Ocean_Spend')),metric('Customs',m('Customs_Spend')),metric('Drayage',m('Drayage_Spend')),metric('Landed CPC',c('Landed_CPC'))];if(component==='Warehouse')return [metric('Warehouse Spend',m('Warehouse_Spend')),metric('Warehouse CPC',c('Warehouse_CPC'))];if(component==='Middle Mile')return [metric('Freight Spend',m('Outbound_Spend')),metric('Freight CPC',c('Outbound_CPC')),metric('Shipments',fmt(value('Outbound_Shipments','Shipment_Count')))];if(component==='Customers')return [metric('Sales',m('Total_Sales'))];return [metric('Outbound Cases',fmt(value('Outbound_Cases')))]}
 function renderTabs(){const root=$('components');root.replaceChildren();names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='component'+(component===name?' active':'');const s=document.createElement('span');s.className='symbol';s.textContent=icons[i];b.append(s,document.createTextNode(name));b.onclick=()=>{component=name;slots=[...defaults[name]];openedAt=[++sequence,++sequence];target=0;fullApp=null;savedHalf=null;render()};root.append(b)})}function renderKpis(){const root=$('kpis');root.replaceChildren();metrics().forEach(k=>{const a=document.createElement('div');a.className='kpi';const l=document.createElement('label'),v=document.createElement('strong'),s=document.createElement('small');l.textContent=k.label;v.textContent=k.v;s.textContent=(k.detail&&k.detail!=='—'&&k.detail.startsWith('$')?'CPC ':'')+k.detail;if(k.detail&&k.detail!=='—'&&k.detail.startsWith('$'))s.classList.add('cpcAccent');a.append(l,v,s);root.append(a)})}
@@ -13,24 +13,67 @@ function nodeView(container,preview=false){
  frame.append(list);if(!preview){const note=document.createElement('p');note.className='nodeFootnote';note.textContent='Facility costs appear when the validated Network Nodes data contract is available.';frame.append(note)}container.append(frame)
 }
 function flowView(container,preview=false){const box=document.createElement('div');box.className='networkFlow'+(preview?' flowPreview':'');const left=document.createElement('div');left.className='flowNode';left.innerHTML='<small>INBOUND</small><b>Receiving</b>';const mid=document.createElement('div');mid.className='flowConnect';mid.textContent='→';const right=document.createElement('div');right.className='flowNode';right.innerHTML='<small>OUTBOUND</small><b>Destinations</b>';box.append(left,mid,right);container.append(box);if(!preview){const p=document.createElement('p');p.className='nodeFootnote';p.textContent='Flow quantities will populate from the validated Network Flow contract.';container.append(p)}}
-function appContent(name,container){
- if(name==='Cost by Node'){nodeView(container);return}
- if(name==='Network Flow'){flowView(container);return}
- if(component==='Network'&&name==='Cost Components'){const chart=costChart();if(chart){container.append(chart);return}}
- const p=document.createElement('p');p.className='empty';p.textContent='Analysis pending';container.append(p)
+// One visual contract per app. Expanded view and thumbnail use the same renderer.
+const appDefinitions={
+ 'Cost by Node':{type:'ranking',subtitle:'Facility-level logistics cost and coverage',controls:[['Measure','Total CPC','Spend','Cases'],['Node Group','All','Primary','Walmart']]},
+ 'Network Flow':{type:'flow',subtitle:'Node movements, transfers and customer destinations',controls:[['Flow','All','Inbound','Outbound','Transfers'],['Measure','Cases','Containers','Shipments']]},
+ 'High-Cost Destinations':{type:'table',subtitle:'Attributable logistics CPC and reconciliation coverage',columns:['Destination','Cases','Landed','Warehouse','Outbound','Total CPC','Coverage'],controls:[['Rank By','Total CPC','Spend'],['Node','All']]},
+ 'Network Costs by Month':{type:'monthly',subtitle:'Recorded network costs over time',controls:[['Measure','Spend','CPC'],['Component','All','Landed','Warehouse','Middle Mile']]},
+ 'Cost Components':{type:'composition',subtitle:'Recorded spend across downstream components',controls:[['View By','Component','Node']]},
+ 'Item Velocity':{type:'table',subtitle:'Inbound and outbound item throughput by node',columns:['Item','Node','Inbound Cases','Outbound Cases','Difference'],controls:[['Node','All'],['Brand','All']]},
+ 'Customer-to-Node Relationships':{type:'table',subtitle:'Customer volume and serving nodes',columns:['Customer','Node','Cases','Shipments','Cost'],controls:[['Customer','All'],['Node','All']]},
+ 'Cost by Brand':{type:'ranking',subtitle:'Recorded network costs by brand',controls:[['Measure','Spend','CPC','Cases'],['Brand','All']]},
+ 'Landed Costs by Month':{type:'monthly',subtitle:'Spend, landed CPC and inbound volume',controls:[['Node','All','Source Dallas','Source Monroe','Source Montebello','Customer Direct'],['Inbound Type','All','Import','Domestic','Customer Direct'],['Source','All'],['Brand','All']]},
+ 'Receiving Nodes':{type:'table',subtitle:'Receiving nodes and customer-direct destinations',columns:['Receiving Type','Node / Destination','Containers','Cases','Spend','Landed CPC'],controls:[['Receiving Type','All','Warehouse','Customer Direct'],['Source','All']]},
+ 'Landed Flow':{type:'flow',subtitle:'Source to receiving node or customer-direct destination',controls:[['Inbound Type','All','Import','Domestic','Customer Direct'],['Source','All']]},
+ 'Landed Items':{type:'table',subtitle:'Item-level landed costs and analytical allocations',columns:['Item','Brand','Cases','Containers','Ocean','Customs','Allocated Drayage','Landed CPC'],controls:[['Brand','All'],['Node','All'],['Rank By','Landed Cost','Cases','CPC']]},
+ 'Ocean Costs':{type:'ranking',subtitle:'Recorded ocean spend by port pair and equipment',controls:[['Analyze By','Port Pair','Node','Equipment'],['Measure','Spend','Cost / Container']]},
+ 'Drayage Costs':{type:'ranking',subtitle:'Recorded container-level drayage and accessorials',controls:[['Analyze By','Node','Port','Equipment'],['Measure','Spend','Cost / Container']]},
+ 'Proposals':{type:'proposal',subtitle:'Compare offers against recorded Actual, without overwriting Actual',controls:[['Provider','Select'],['Program','Select'],['Offer','Select']]},
+ 'Ocean Rates':{type:'proposal',subtitle:'Rate cards by port pair, node, equipment and effective date',controls:[['Port Pair','Select'],['Equipment','Select'],['Effective Date','Select']]},
+ 'Drayage Rates':{type:'proposal',subtitle:'Base, fuel, chassis and accessorial rate cards',controls:[['Port','Select'],['Node','Select'],['Equipment','Select']]},
+ 'Rate Benchmarks':{type:'proposal',subtitle:'Actual and internal or validated external rate comparisons',controls:[['Benchmark','Internal','External'],['Node','All']]}
+};
+function shellElement(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function appShell(name,container,preview=false){
+ const def=appDefinitions[name];if(!def)return false;
+ const root=shellElement('div','cwAppShell cw-'+def.type+(preview?' cw-preview':''));
+ if(!preview){
+   const intro=shellElement('div','cwAppIntro',def.subtitle);root.append(intro);
+   const toolbar=shellElement('div','cwAppControls');
+   (def.controls||[]).forEach(([label,...choices])=>{
+     const wrap=shellElement('label','cwAppField');wrap.append(shellElement('span','',label));
+     const select=shellElement('select');choices.forEach(choice=>{const o=shellElement('option','',choice);o.value=choice;select.append(o)});
+     select.addEventListener('change',()=>{root.dataset[label.replaceAll(' ','_')]=select.value});wrap.append(select);toolbar.append(wrap)
+   });root.append(toolbar)
+ }
+ const viz=shellElement('div','cwAppVisual');
+ if(def.type==='monthly'){
+   const axis=shellElement('div','cwChartAxis');axis.append(shellElement('span','','Spend'),shellElement('span','','CPC'));viz.append(axis);
+   const grid=shellElement('div','cwMonthGrid');
+   for(let i=1;i<=12;i++){const col=shellElement('div','cwMonth');col.append(shellElement('div','cwMonthEmpty'),shellElement('span','',String(i).padStart(2,'0')));grid.append(col)}viz.append(grid);
+   if(!preview)viz.append(shellElement('div','cwChartLegend','Spend  ·  CPC  ·  Inbounds'));
+ }else if(def.type==='flow'){
+   const flow=shellElement('div','cwFlow');flow.append(shellElement('div','cwFlowNode','Sources'),shellElement('div','cwFlowLink','→'),shellElement('div','cwFlowNode','Receiving / Nodes'),shellElement('div','cwFlowLink','→'),shellElement('div','cwFlowNode','Destinations'));viz.append(flow)
+ }else if(def.type==='proposal'){
+   const steps=shellElement('div','cwProposalSteps');['Actual','Pricing','Comparison','Detail'].forEach((t,i)=>steps.append(shellElement('span',i===0?'cwCurrent':'',t)));viz.append(steps);
+   if(!preview){const cards=shellElement('div','cwProposalPanels');cards.append(shellElement('section','','Recorded Actual'),shellElement('section','','Selected Pricing'),shellElement('section','','Variance & Evidence'));viz.append(cards)}
+ }else if(def.type==='table'){
+   const table=shellElement('table','cwShellTable');const thead=shellElement('thead'),tr=shellElement('tr');
+   (preview?(def.columns||[]).slice(0,3):def.columns||[]).forEach(t=>tr.append(shellElement('th','',t)));thead.append(tr);table.append(thead);
+   const tbody=shellElement('tbody');for(let r=0;r<(preview?3:5);r++){const row=shellElement('tr');(preview?(def.columns||[]).slice(0,3):def.columns||[]).forEach(()=>row.append(shellElement('td','', '—')));tbody.append(row)}table.append(tbody);viz.append(table)
+ }else{
+   const ranks=shellElement('div','cwRanking');for(let i=0;i<(preview?3:5);i++){const row=shellElement('div','cwRankRow');row.append(shellElement('span','cwRankLabel',preview?'': '—'));row.append(shellElement('div','cwRankTrack'));row.append(shellElement('b','','—'));ranks.append(row)}viz.append(ranks)
+ }
+ root.append(viz);
+ if(!preview)root.append(shellElement('div','cwAppUnavailable','Awaiting validated analytical data'));
+ container.append(root);return true
 }
+function appContent(name,container){if(appShell(name,container))return;const p=shellElement('p','empty','Analysis pending');container.append(p)}
 function isFullWidth(name){return /Proposals|Rates|Benchmarks/i.test(name)}
 function closeApp(name){if(fullApp===name){fullApp=null;if(savedHalf){slots=[...savedHalf.slots];openedAt=[...savedHalf.openedAt];savedHalf=null}}else{const i=slots.indexOf(name);if(i>=0){slots[i]=null;openedAt[i]=0;target=i}}renderStage();renderTiles()}
 function renderStage(){const root=$('stage');root.replaceChildren();const namesToShow=fullApp?[fullApp]:slots;root.classList.toggle('fullMode',!!fullApp);namesToShow.forEach((name,i)=>{if(!name)return;const pane=document.createElement('article');pane.className='app'+(fullApp?' fullWidth':target===i?' target':'');pane.onclick=()=>{if(fullApp)return;target=i;root.querySelectorAll('.app').forEach(p=>p.classList.toggle('target',p===pane))};const head=document.createElement('div');head.className='appHead';const h=document.createElement('h2');h.textContent=name;const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close '+name);close.onclick=e=>{e.stopPropagation();closeApp(name)};head.append(h,close);const body=document.createElement('div');body.className='appBody';appContent(name,body);pane.append(head,body);root.append(pane)})}
-function miniature(name){
- if(name==='Cost by Node'){const host=document.createElement('div');host.className='previewVisual';nodeView(host,true);return host}
- if(name==='Network Flow'){const host=document.createElement('div');host.className='previewVisual';flowView(host,true);return host}
- const monthly=/Month|Trends/i.test(name),table=/Items|Destinations|Shipments|Customers|Activities/i.test(name),full=isFullWidth(name);
- if(monthly)return '<div class="previewVisual mini">'+[32,48,39,62,56,78,66,89].map(v=>'<i style="height:'+v+'%"></i>').join('')+'</div>';
- if(full)return '<div class="previewVisual miniComparison"><span>ACTUAL</span><b>↔</b><span>'+(/Proposals/i.test(name)?'PROPOSED':'MARKET')+'</span></div>';
- if(table)return '<div class="previewVisual miniTable">'+Array(6).fill('<span></span>').join('')+'</div>';
- return '<div class="previewVisual miniranks">'+[88,67,43].map(v=>'<i style="width:'+v+'%"></i>').join('')+'</div>'
-}
+function miniature(name){const host=shellElement('div','previewVisual');if(appShell(name,host,true))return host;return '<div class="previewVisual miniranks"><i style="width:88%"></i><i style="width:67%"></i><i style="width:43%"></i></div>'}
 function choose(name){
  if(fullApp===name){closeApp(name);return}
  if(fullApp){fullApp=null;if(savedHalf){slots=[...savedHalf.slots];openedAt=[...savedHalf.openedAt];savedHalf=null}}
