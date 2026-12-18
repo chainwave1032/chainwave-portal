@@ -31,3 +31,8 @@
 .tile .cwPurposeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-height:0}.tile .cwPurposePanel{padding:5px;gap:3px;border-radius:3px;font-size:6px}.tile .cwPurposePanel b{font-size:6px}.tile .cwPurposePlaceholder{min-height:20px}
 .tile .cwNestedTabs{gap:2px}.tile .cwNestedTabs button{font-size:6px;padding:5px 3px}.tile .cwNestedContent{padding:5px;min-height:0}.tile .cwNestedContent h3{font-size:7px;margin:0}
 @media(max-width:820px){.cwPurposeGrid{grid-template-columns:1fr 1fr}.cwPurposePanel:last-child{grid-column:1/-1}.cwNestedOptions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact interiors for multiview */
+.cwAppShell{gap:8px;height:100%}.cwAppControls{gap:6px}.cwAppField{flex:1 1 100px;font-size:10px;gap:3px}.cwAppField select{padding:6px 7px;font-size:11px}
+.cwAppVisual{flex:1;min-height:0;overflow:auto;padding:5px 0 0}.cwMonthGrid{height:145px}.cwChartLegend{margin-top:24px;font-size:10px}.cwFlow{min-height:130px}
+.cwPurposeGrid{min-height:140px;gap:7px}.cwPurposePanel{padding:9px;gap:8px}.cwPurposePlaceholder{min-height:55px}.cwRanking{gap:12px}.cwShellTable th,.cwShellTable td{padding:7px 6px}.cwNestedContent{min-height:190px;padding:10px 5px}.cwNestedOptions button{min-height:50px}

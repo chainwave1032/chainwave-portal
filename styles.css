@@ -73,3 +73,20 @@
 .stage .app.fullWidth .appBody{min-height:0}.stage .app.fullWidth{min-height:530px}
 /* Preserve readable KPI figures with amber only for CPC-related values. */
 .kpi .cpcAccent{color:#f0be62;font-weight:600}
+
+/* Four-panel multiview trial */
+.kpis{position:sticky;top:0;z-index:70;display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;width:100%;margin:0 0 9px;padding:7px 0 8px;background:rgba(5,12,20,.97);border-bottom:1px solid #24465c;backdrop-filter:blur(12px)}
+.kpi{flex:1 1 0;min-width:0;text-align:center;padding:3px 7px 2px;border-right:1px solid #2b4b60}
+.kpi label{min-height:22px;font-size:12px;font-weight:500;line-height:1.1;display:flex;justify-content:center;align-items:center}
+.kpi strong{font-size:clamp(16px,1.4vw,22px);line-height:1.12;font-weight:600;white-space:nowrap;overflow:visible;text-overflow:clip}
+.kpi small{font-size:11px;margin-top:3px;min-height:12px}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0;align-items:stretch;overflow:hidden;border:1px solid #24455b;border-radius:8px;background:var(--bg)}
+.stage .app{aspect-ratio:auto;min-height:0;height:clamp(270px,25vw,340px);display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+.stage .app:nth-child(even){border-left:1px solid #24455b}.stage .app:nth-child(n+3){border-top:1px solid #24455b}
+.stage .app.target{box-shadow:none}.stage .appHead{flex:0 0 35px;min-height:35px;padding:5px 12px;border-bottom:0}.stage .appHead h2{font-size:14px;font-weight:600}
+.stage .appBody{flex:1;min-height:0;height:auto;overflow:auto;padding:5px 12px 12px}.stage .app.emptySlot{background:rgba(12,28,40,.16)}
+.stage.fullMode{grid-template-columns:1fr;grid-template-rows:auto}.stage.fullMode .app{height:auto;min-height:530px;max-height:none;border:0}.stage.fullMode .app.fullWidth{min-height:530px;aspect-ratio:auto}.stage.fullMode .appBody{padding:13px 18px 20px}
+.library{margin-top:13px}
+@media(max-width:1200px){.kpis{flex-wrap:wrap}.kpi{flex:1 1 20%;margin-bottom:5px}.kpi:nth-child(5n){border-right:0}.stage .app{height:clamp(260px,30vw,330px)}}
+@media(max-width:820px){.stage{grid-template-columns:1fr;grid-template-rows:auto}.stage .app{height:330px}.stage .app:nth-child(even){border-left:0}.stage .app:nth-child(n+2){border-top:1px solid #24455b}.kpi{flex:1 1 33.33%}.kpi:nth-child(5n){border-right:1px solid #2b4b60}.kpi:nth-child(3n){border-right:0}}
+@media(max-width:450px){.kpi{flex:1 1 50%}.kpi:nth-child(3n){border-right:1px solid #2b4b60}.kpi:nth-child(2n){border-right:0}.stage .app{height:310px}}
