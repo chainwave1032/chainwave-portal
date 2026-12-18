@@ -20,3 +20,14 @@
 .tile .cwShellTable{min-width:0;font-size:6px}.tile .cwShellTable th,.tile .cwShellTable td{padding:3px 2px;overflow:hidden;text-overflow:clip;white-space:nowrap}.tile .cwRanking{gap:6px}.tile .cwRankRow{grid-template-columns:8px 1fr 8px;gap:4px}.tile .cwRankLabel,.tile .cwRankRow b{font-size:6px}.tile .cwRankTrack{height:5px}
 .tile .cwProposalSteps{gap:2px}.tile .cwProposalSteps span{font-size:6px;padding:7px 0}
 @media(max-width:820px){.cwProposalPanels{grid-template-columns:1fr}.cwProposalPanels section{min-height:90px}.cwFlow{grid-template-columns:1fr 16px 1fr 16px 1fr;gap:3px}.cwFlowNode{font-size:10px;padding:18px 3px}}
+
+/* Component-specific analytical shell patterns */
+.cwPurposeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;min-height:215px;align-items:stretch}
+.cwPurposePanel{display:flex;flex-direction:column;gap:15px;min-width:0;background:#0a1d2b;border:1px solid #294a60;border-radius:7px;padding:13px;color:#b4d0df;font-size:12px}
+.cwPurposePanel b{font-size:12px;font-weight:600}.cwPurposePlaceholder{flex:1;min-height:100px;border-top:1px dashed #25445b;background:linear-gradient(180deg,rgba(24,57,79,.17),transparent)}
+.cwPurpose-composition .cwPurposePanel:nth-child(2){border-color:#65583f}.cwPurpose-sensitivity .cwPurposePanel:nth-child(2){border-color:#80633c}
+.cwNestedTabs{display:flex;gap:5px;border-bottom:1px solid #2b5068;overflow-x:auto}.cwNestedTabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:#a7c1d0;padding:10px 16px;font-size:12px;white-space:nowrap;cursor:pointer}.cwNestedTabs button.active{color:#fff;border-bottom-color:#6acdf1}
+.cwNestedContent{padding:20px 8px;min-height:250px}.cwNestedContent h3{font-size:18px;font-weight:600;margin:0 0 20px}.cwNestedOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.cwNestedOptions button{background:#0b2538;border:1px solid #315773;color:#dceef7;border-radius:7px;min-height:64px;padding:12px;cursor:pointer;text-align:left}.cwNestedOptions button:hover{border-color:#67c9ef;background:#12354b}.cwNestedHint{color:#aac5d5;line-height:1.6;font-size:12px;margin-top:22px}
+.tile .cwPurposeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-height:0}.tile .cwPurposePanel{padding:5px;gap:3px;border-radius:3px;font-size:6px}.tile .cwPurposePanel b{font-size:6px}.tile .cwPurposePlaceholder{min-height:20px}
+.tile .cwNestedTabs{gap:2px}.tile .cwNestedTabs button{font-size:6px;padding:5px 3px}.tile .cwNestedContent{padding:5px;min-height:0}.tile .cwNestedContent h3{font-size:7px;margin:0}
+@media(max-width:820px){.cwPurposeGrid{grid-template-columns:1fr 1fr}.cwPurposePanel:last-child{grid-column:1/-1}.cwNestedOptions{grid-template-columns:repeat(2,minmax(0,1fr))}}

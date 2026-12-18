@@ -65,3 +65,11 @@
              0 0 18px 3px rgba(66,183,229,.37),
              0 12px 28px rgba(0,0,0,.45);
 }
+
+/* Client-aware application availability, visually separate from selection. */
+.cwInactiveApps{margin:18px 0 2px}.cwInactiveHeading{font-size:11px;color:#9bb7c8;letter-spacing:.02em;margin-bottom:9px}
+.cwInactiveRail{display:flex;gap:8px;flex-wrap:wrap}.cwInactiveButton{font-size:11px;padding:8px 12px;border-radius:6px;border:1px solid #28465b;background:#091b29;color:#7f9bad;opacity:.8;cursor:not-allowed}
+/* Full-width analyses use the canvas for progressive navigation, not oversized blank boxes. */
+.stage .app.fullWidth .appBody{min-height:0}.stage .app.fullWidth{min-height:530px}
+/* Preserve readable KPI figures with amber only for CPC-related values. */
+.kpi .cpcAccent{color:#f0be62;font-weight:600}
