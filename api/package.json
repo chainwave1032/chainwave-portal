@@ -6,7 +6,7 @@
   "main": "src/functions/*.js",
   "scripts": {
     "start": "func start",
-    "check": "node --check src/functions/overview.js"
+    "check": "node --check src/functions/chainwave-data.js && node --check src/shared/fabric.js"
   },
   "engines": {
     "node": "24.x"
