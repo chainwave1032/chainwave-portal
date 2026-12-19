@@ -1,0 +1,55 @@
+name: Chainwave API - Validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - ".github/workflows/validate-chainwave-api.yml"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - ".github/workflows/validate-chainwave-api.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-api:
+    name: Validate Chainwave API
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+
+      - name: Validate package.json
+        run: node -e "const p=require('./package.json'); if(!p.main || !p.dependencies) process.exit(1);"
+
+      - name: Check JavaScript syntax
+        run: npm run check
+
+      - name: Verify API structure
+        run: |
+          test -f src/shared/fabric.js
+          test -f src/functions/chainwave-data.js
+          test -f package.json
+          echo "Chainwave API structure verified."
+
+      - name: Validation complete
+        run: echo "Chainwave API validation passed. No Azure deployment performed."
