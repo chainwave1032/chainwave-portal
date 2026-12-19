@@ -1,0 +1,62 @@
+name: Chainwave API - Deployment
+
+# Manual deployment only until the new API is certified.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: chainwave-api-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-api:
+    name: Validate and Deploy Chainwave API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+
+      - name: Install API dependencies
+        working-directory: api
+        run: npm install --no-audit --no-fund
+
+      - name: Validate API
+        working-directory: api
+        run: npm run check
+
+      - name: Verify API package
+        run: |
+          test -f api/host.json
+          test -f api/package.json
+          test -f api/src/shared/fabric.js
+          test -f api/src/functions/chainwave-data.js
+
+          echo "Chainwave API package verified."
+
+      - name: Login to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy API to existing Azure Function App
+        uses: Azure/functions-action@v1
+        with:
+          app-name: chainwave-data-api
+          package: api
+
+      - name: Deployment complete
+        run: |
+          echo "Chainwave API deployment completed."
+          echo "Only the api folder was deployed."
