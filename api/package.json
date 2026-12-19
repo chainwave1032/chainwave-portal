@@ -1,0 +1,18 @@
+{
+  "name": "chainwave-data-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chainwave shared Fabric API",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start",
+    "check": "node --check src/functions/overview.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "tedious": "^19.0.0"
+  }
+}
