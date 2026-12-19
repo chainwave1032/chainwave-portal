@@ -38,18 +38,125 @@ jobs:
         with:
           node-version: "24.x"
 
-      - name: Validate package.json
-        run: node -e "const p=require('./package.json'); if(!p.main || !p.dependencies) process.exit(1);"
+      - name: Install API dependencies
+        run: npm install --no-audit --no-fund
 
-      - name: Check JavaScript syntax
+      - name: Validate JavaScript syntax
         run: npm run check
 
-      - name: Verify API structure
+      - name: Validate API configuration
         run: |
-          test -f src/shared/fabric.js
-          test -f src/functions/chainwave-data.js
-          test -f package.json
-          echo "Chainwave API structure verified."
+          node -e "
+          const fs = require('fs');
+          const pkg = require('./package.json');
+          const host = JSON.parse(
+            fs.readFileSync('host.json', 'utf8')
+          );
+
+          if (!pkg.main || !pkg.dependencies) {
+            throw new Error('Invalid API package configuration');
+          }
+
+          if (host.version !== '2.0') {
+            throw new Error('Invalid Azure Functions host version');
+          }
+
+          console.log('API configuration passed');
+          "
+
+      - name: Verify shared Fabric module
+        run: |
+          node -e "
+          const fabric = require('./src/shared/fabric');
+
+          const required = [
+            'queryFabric',
+            'sqlParameter',
+            'sqlTypes',
+            'isIsoDate',
+            'toSqlDate'
+          ];
+
+          for (const name of required) {
+            if (!(name in fabric)) {
+              throw new Error('Missing shared export: ' + name);
+            }
+          }
+
+          if (!fabric.isIsoDate('2026-11-30')) {
+            throw new Error('Valid reporting date rejected');
+          }
+
+          if (fabric.isIsoDate('2026-02-30')) {
+            throw new Error('Invalid reporting date accepted');
+          }
+
+          console.log('Shared Fabric module passed');
+          "
+
+      - name: Verify API module loading and routes
+        run: |
+          node <<'NODE'
+          const { app } = require("@azure/functions");
+
+          const routes = [];
+
+          const originalHttp = app.http;
+
+          try {
+            app.http = (name, options) => {
+              if (
+                !name ||
+                !options ||
+                typeof options.handler !== "function"
+              ) {
+                throw new Error("Invalid function registration");
+              }
+
+              routes.push({
+                name,
+                route: options.route,
+                methods: options.methods
+              });
+            };
+
+            require("./src/functions/chainwave-data.js");
+
+            const expected = [
+              "data/{contract}",
+              "overview/kpi"
+            ];
+
+            for (const route of expected) {
+              const found = routes.find(
+                item => item.route === route
+              );
+
+              if (!found) {
+                throw new Error("Missing API route: " + route);
+              }
+
+              if (!found.methods.includes("GET")) {
+                throw new Error("GET method missing: " + route);
+              }
+            }
+
+            if (routes.length !== expected.length) {
+              throw new Error("Unexpected API registrations");
+            }
+
+            console.log("API module loaded successfully");
+            console.log("Registered routes:", routes);
+          } finally {
+            app.http = originalHttp;
+          }
+          NODE
 
       - name: Validation complete
-        run: echo "Chainwave API validation passed. No Azure deployment performed."
+        run: |
+          echo "Chainwave API validation passed."
+          echo "Dependencies installed."
+          echo "JavaScript syntax verified."
+          echo "Shared Fabric module verified."
+          echo "API route registration verified."
+          echo "No Azure deployment performed."
